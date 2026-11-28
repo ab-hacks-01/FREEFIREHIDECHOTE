@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة محترفي فري فاير | إعدادات الهيدشوت والأسلحة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        ffDark: '#0b0e14',
+                        ffCard: '#151a24',
+                        ffOrange: '#ff6b00',
+                        ffGold: '#ffb800',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b0e14;
+            color: #ffffff;
+            background-image: radial-gradient(circle at top right, rgba(255, 107, 0, 0.12), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(255, 184, 0, 0.08), transparent 40%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(21, 26, 36, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #ff6b00;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(255, 107, 0, 0.8);
+            border: 2px solid #fff;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #2a3241;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ffOrange selection:text-white pb-12">
+
+    <!-- بوابة الاشتراك الإجبارية -->
+    <div id="gate-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="glass-card max-w-md w-full rounded-2xl p-6 text-center border border-ffOrange/40 space-y-5">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-ffOrange to-ffGold flex items-center justify-center text-black text-2xl shadow-lg shadow-ffOrange/30">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h2 class="text-xl font-black text-white">اشتراك إجباري لفتح المنصة</h2>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1">اشترك في قناة واتساب وقناة تلجرام أولاً، ثم اضغط على تأكيد الاشتراك</p>
+            </div>
+
+            <div class="space-y-3 text-right">
+                <a href="https://whatsapp.com/channel/0029VbDAP0VBfxo7wOwC591M" target="_blank" rel="noopener noreferrer"
+                   onclick="markChannelClicked('wa')"
+                   class="flex items-center justify-between p-3.5 rounded-xl bg-green-500/10 hover:bg-green-500/20 border border-green-500/30 transition">
+                    <span class="font-bold text-sm text-white flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i> قناة واتساب الرسمية
+                    </span>
+                    <span id="wa-status" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 text-gray-300">اشتراك</span>
+                </a>
+
+                <a href="https://t.me/azizbitari" target="_blank" rel="noopener noreferrer"
+                   onclick="markChannelClicked('tg')"
+                   class="flex items-center justify-between p-3.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 transition">
+                    <span class="font-bold text-sm text-white flex items-center gap-2">
+                        <i class="fa-brands fa-telegram text-sky-400 text-lg"></i> قناة تلجرام الرسمية
+                    </span>
+                    <span id="tg-status" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 text-gray-300">اشتراك</span>
+                </a>
+            </div>
+
+            <button onclick="verifySubscription()" class="w-full py-3 rounded-xl bg-gradient-to-r from-ffOrange to-ffGold text-black font-black text-sm shadow-lg shadow-ffOrange/30 hover:opacity-95 transition">
+                تأكيد الاشتراك والدخول
+            </button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-40 glass-card border-b border-ffOrange/30 px-4 py-3">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-ffOrange to-ffGold flex items-center justify-center shadow-lg shadow-ffOrange/30">
+                    <i class="fa-solid fa-fire text-black text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-ffOrange to-ffGold">
+                        FF PRO HUB
+                    </h1>
+                    <p class="text-[11px] text-gray-400 -mt-1">منصة المحترفين والإعدادات</p>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="#sensitivity-section" class="px-3 py-1.5 rounded-lg bg-ffOrange/10 text-ffOrange hover:bg-ffOrange hover:text-white transition text-xs sm:text-sm font-bold border border-ffOrange/30">
+                    <i class="fa-solid fa-crosshairs ml-1"></i> الحساسية
+                </a>
+                <a href="#weapons-section" class="px-3 py-1.5 rounded-lg bg-white/5 text-gray-300 hover:bg-white/10 transition text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-gun ml-1"></i> الأسلحة
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+
+        <!-- 1. بطاقة اللاعب -->
+        <section class="glass-card rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-32 h-32 bg-ffOrange/10 rounded-full blur-2xl -translate-x-10 -translate-y-10 pointer-events-none"></div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-ffGold flex items-center justify-center relative">
+                        <i class="fa-solid fa-user-astronaut text-2xl text-ffGold"></i>
+                        <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-ffCard"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 id="display-name" class="text-xl font-black text-white">PRO_PLAYER_MA</h2>
+                            <span id="display-rank" class="px-2 py-0.5 text-xs font-bold rounded bg-gradient-to-r from-ffOrange to-red-600 text-white">
+                                بطولي (Heroic)
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-400 mt-0.5">
+                            الآيدي (ID): <span id="display-id" class="text-ffGold font-mono font-bold">1948273650</span> •
+                            الكلان: <span id="display-guild" class="text-gray-200 font-semibold">ATLAS LEGENDS</span>
+                        </p>
+                    </div>
+                </div>
+
+                <button onclick="toggleEditProfile()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-bold text-gray-200 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-ffOrange"></i> تعديل بطاقتي
+                </button>
+            </div>
+
+            <div id="edit-profile-form" class="hidden pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">اسم اللاعب في اللعبة</label>
+                    <input type="text" id="input-name" value="PRO_PLAYER_MA" class="w-full bg-ffDark border border-gray-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-ffOrange">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">رقم الآيدي (UID)</label>
+                    <input type="text" id="input-id" value="1948273650" class="w-full bg-ffDark border border-gray-700 rounded-xl px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-ffOrange">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">التصنيف (Rank)</label>
+                    <select id="input-rank" class="w-full bg-ffDark border border-gray-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-ffOrange">
+                        <option value="ماسي (Diamond)">ماسي (Diamond)</option>
+                        <option value="بطولي (Heroic)" selected>بطولي (Heroic)</option>
+                        <option value="سيد (Master)">سيد (Master)</option>
+                        <option value="جراند ماستر (Grandmaster)">جراند ماستر (Grandmaster)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">اسم الكلان (Guild)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="input-guild" value="ATLAS LEGENDS" class="w-full bg-ffDark border border-gray-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-ffOrange">
+                        <button onclick="saveProfile()" class="px-4 py-2 rounded-xl bg-ffOrange hover:bg-orange-600 text-white font-bold text-sm transition shrink-0">
+                            حفظ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. حاسبة إعدادات الحساسية ومحرك البحث عن الهواتف -->
+        <section id="sensitivity-section" class="glass-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+                <div>
+                    <h2 class="text-xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-crosshairs text-ffOrange"></i> مولد إعدادات الهيدشوت (200 MAX)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">ابحث عن هاتفك أو اختر الشركة والرام للحصول على إعدادات مضبوطة</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-ffGold/10 text-ffGold border border-ffGold/30 text-xs font-bold">
+                    مُحدّث لآخر إصدار
+                </span>
+            </div>
+
+            <!-- محرك البحث عن الهواتف -->
+            <div class="mb-4 relative">
+                <label class="block text-xs font-bold text-gray-300 mb-1.5">بحث سريع عن هاتفك</label>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="phone-search" oninput="searchPhones(this.value)"
+                           placeholder="مثال: Galaxy A55, Redmi Note 13, iPhone 14, Realme C55, Infinix Note..."
+                           class="w-full bg-ffDark border border-gray-700 rounded-xl pr-10 pl-4 py-2.5 text-sm text-white focus:outline-none focus:border-ffOrange">
+                </div>
+                <div id="phone-search-results" class="hidden mt-2 bg-ffDark border border-white/10 rounded-xl divide-y divide-white/5 max-h-52 overflow-y-auto"></div>
+            </div>
+
+            <!-- خيارات الشركة والرام وأسلوب اللعب -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 bg-ffDark/60 p-4 rounded-xl border border-white/5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1.5">شركة الهاتف (Brand)</label>
+                    <select id="phone-brand" onchange="calculateSensitivity()" class="w-full bg-ffCard border border-gray-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-ffOrange">
+                        <option value="samsung">Samsung (سامسونج)</option>
+                        <option value="xiaomi">Xiaomi / Redmi / Poco</option>
+                        <option value="iphone">iPhone (آيفون iOS)</option>
+                        <option value="oppo">Oppo / Realme / Vivo</option>
+                        <option value="infinix">Infinix / Tecno</option>
+                        <option value="huawei">Huawei / Honor</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1.5">سعة الذاكرة (RAM)</label>
+                    <select id="phone-ram" onchange="calculateSensitivity()" class="w-full bg-ffCard border border-gray-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-ffOrange">
+                        <option value="low">2GB - 3GB RAM (ضعيف)</option>
+                        <option value="mid" selected>4GB - 6GB RAM (متوسط)</option>
+                        <option value="high">8GB - 12GB+ RAM (قوي)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1.5">أسلوب اللعب المفضل</label>
+                    <select id="play-style" onchange="calculateSensitivity()" class="w-full bg-ffCard border border-gray-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-ffOrange">
+                        <option value="onetap">وان شوت (M1887 / Desert Eagle)</option>
+                        <option value="smg">رشاشات سريعة (MP40 / UMP)</option>
+                        <option value="balanced" selected>متوازن (كل الأسلحة)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- أشرطة الحساسية -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6" id="sliders-container">
+                <div class="bg-ffDark/80 p-3.5 rounded-xl border border-white/5">
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-gray-200">عام (General)</span>
+                        <span id="val-general" class="text-ffOrange font-mono text-base">188</span>
+                    </div>
+                    <input type="range" id="range-general" min="0" max="200" value="188" oninput="updateSingleSlider('general', this.value)">
+                </div>
+
+                <div class="bg-ffDark/80 p-3.5 rounded-xl border border-white/5">
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-gray-200">نقطة حمراء (Red Dot)</span>
+                        <span id="val-reddot" class="text-ffOrange font-mono text-base">175</span>
+                    </div>
+                    <input type="range" id="range-reddot" min="0" max="200" value="175" oninput="updateSingleSlider('reddot', this.value)">
+                </div>
+
+                <div class="bg-ffDark/80 p-3.5 rounded-xl border border-white/5">
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-gray-200">عدسة 2x (2x Scope)</span>
+                        <span id="val-scope2" class="text-ffOrange font-mono text-base">182</span>
+                    </div>
+                    <input type="range" id="range-scope2" min="0" max="200" value="182" oninput="updateSingleSlider('scope2', this.value)">
+                </div>
+
+                <div class="bg-ffDark/80 p-3.5 rounded-xl border border-white/5">
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-gray-200">عدسة 4x (4x Scope)</span>
+                        <span id="val-scope4" class="text-ffOrange font-mono text-base">169</span>
+                    </div>
+                    <input type="range" id="range-scope4" min="0" max="200" value="169" oninput="updateSingleSlider('scope4', this.value)">
+                </div>
+
+                <div class="bg-ffDark/80 p-3.5 rounded-xl border border-white/5">
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-gray-200">عدسة القناصة (Sniper Scope)</span>
+                        <span id="val-sniper" class="text-ffOrange font-mono text-base">95</span>
+                    </div>
+                    <input type="range" id="range-sniper" min="0" max="200" value="95" oninput="updateSingleSlider('sniper', this.value)">
+                </div>
+
+                <div class="bg-ffDark/80 p-3.5 rounded-xl border border-white/5">
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-gray-200">نظرة حرة (Free Look)</span>
+                        <span id="val-freelook" class="text-ffOrange font-mono text-base">140</span>
+                    </div>
+                    <input type="range" id="range-freelook" min="0" max="200" value="140" oninput="updateSingleSlider('freelook', this.value)">
+                </div>
+            </div>
+
+            <!-- حجم زر الضرب ونسخ الإعدادات -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-3 text-sm bg-ffOrange/10 border border-ffOrange/30 px-4 py-2.5 rounded-xl w-full sm:w-auto">
+                    <i class="fa-solid fa-bullseye text-ffGold text-lg"></i>
+                    <div>
+                        <span class="text-gray-300">حجم زر الضرب المقترح: </span>
+                        <strong id="fire-button-size" class="text-ffGold font-mono text-base">46%</strong>
+                    </div>
+                </div>
+
+                <button onclick="copySensitivity()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-ffOrange to-ffGold text-black font-black text-sm shadow-lg shadow-ffOrange/30 hover:scale-[1.02] active:scale-95 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i> نسخ الإعدادات كاملة
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. استعراض الأسلحة -->
+        <section id="weapons-section" class="glass-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+                <div>
+                    <h2 class="text-xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-gun text-ffGold"></i> ترسانة الأسلحة والإحصائيات
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">قارن بين قوة الأسلحة واختر الأنسب للمواجهات القريبة والبعيدة</p>
+                </div>
+
+                <div class="flex gap-2 bg-ffDark p-1 rounded-xl border border-white/10 w-full sm:w-auto overflow-x-auto">
+                    <button onclick="filterWeapons('all', this)" class="weapon-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-ffOrange text-white transition">الكل</button>
+                    <button onclick="filterWeapons('smg', this)" class="weapon-tab px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">رشاش (SMG)</button>
+                    <button onclick="filterWeapons('shotgun', this)" class="weapon-tab px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">شوتغن</button>
+                    <button onclick="filterWeapons('ar', this)" class="weapon-tab px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">هجوم (AR)</button>
+                </div>
+            </div>
+
+            <div id="weapons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- 4. تقييم الزوار وزر القلب -->
+        <section class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div class="text-center sm:text-right">
+                <h3 class="text-lg font-black text-white">قيّم الموقع وادعمنا بقلب</h3>
+                <p class="text-xs sm:text-sm text-gray-400 mt-0.5">يتم إرسال القلب والتقييم ومعلومات اللاعب إلى بوت الإدارة في تيليجرام</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <div id="rating-stars" class="flex items-center gap-1.5 bg-ffDark/90 px-4 py-2.5 rounded-xl border border-white/10 text-xl cursor-pointer">
+                    <i class="fa-solid fa-star text-gray-600 hover:text-ffGold transition" onclick="rateSite(1)"></i>
+                    <i class="fa-solid fa-star text-gray-600 hover:text-ffGold transition" onclick="rateSite(2)"></i>
+                    <i class="fa-solid fa-star text-gray-600 hover:text-ffGold transition" onclick="rateSite(3)"></i>
+                    <i class="fa-solid fa-star text-gray-600 hover:text-ffGold transition" onclick="rateSite(4)"></i>
+                    <i class="fa-solid fa-star text-gray-600 hover:text-ffGold transition" onclick="rateSite(5)"></i>
+                </div>
+
+                <button id="like-btn" onclick="toggleLike()" class="px-5 py-2.5 rounded-xl bg-ffDark/90 hover:bg-red-500/10 border border-white/10 text-sm font-bold text-gray-200 transition flex items-center gap-2">
+                    <i class="fa-regular fa-heart text-red-500 text-base"></i> عجبني الموقع
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- إشعار Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 border border-ffOrange text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-10 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-green-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-bold">تم بنجاح!</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // ربط الموقع (GitHub Pages) مباشرة ببوت تيليجرام
+        // ============================================================
+        const SITE_URL = "https://ab-hacks-01.github.io/-/";
+        const TG_BOT_TOKEN = "9088397259:AAF6Z99VI2wB8Qw4_7mBYbZrqL880xmnZDI";
+        const TG_ADMIN_ID = "7899979399";
+
+        function sendTelegramMessage(htmlText) {
+            const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+            fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    chat_id: TG_ADMIN_ID,
+                    text: htmlText,
+                    parse_mode: "HTML"
+                })
+            }).catch(() => {});
+        }
+
+        function sendUserSnapshotToBot(profile) {
+            const brandSelect = document.getElementById('phone-brand');
+            const ramSelect = document.getElementById('phone-ram');
+            const styleSelect = document.getElementById('play-style');
+            const searchedModel = document.getElementById('phone-search').value.trim();
+
+            const device = searchedModel || (brandSelect ? brandSelect.options[brandSelect.selectedIndex].text : 'غير محدد');
+            const ram = ramSelect ? ramSelect.options[ramSelect.selectedIndex].text : 'غير محدد';
+            const style = styleSelect ? styleSelect.options[styleSelect.selectedIndex].text : 'غير محدد';
+
+            const msg =
+                `👤 <b>تحديث بطاقة لاعب في FF PRO HUB</b>\n` +
+                `الاسم: ${profile.name}\n` +
+                `الآيدي: <code>${profile.id}</code>\n` +
+                `التصنيف: ${profile.rank}\n` +
+                `الكلان: ${profile.guild}\n` +
+                `الهاتف: ${device}\n` +
+                `الرام: ${ram}\n` +
+                `أسلوب اللعب: ${style}\n` +
+                `المصدر: ${SITE_URL}`;
+            sendTelegramMessage(msg);
+        }
+
+        // ============================================================
+        // بوابة الاشتراك الإجبارية
+        // ============================================================
+        let waClicked = localStorage.getItem('ff_wa_clicked') === '1';
+        let tgClicked = localStorage.getItem('ff_tg_clicked') === '1';
+
+        function checkGateOnLoad() {
+            const unlocked = localStorage.getItem('ff_gate_unlocked') === '1';
+            if (!unlocked) {
+                document.getElementById('gate-modal').classList.remove('hidden');
+            }
+            if (waClicked) {
+                document.getElementById('wa-status').textContent = 'تم الفتح ✓';
+                document.getElementById('wa-status').className = 'text-xs px-2.5 py-1 rounded-lg bg-green-500/20 text-green-300 font-bold';
+            }
+            if (tgClicked) {
+                document.getElementById('tg-status').textContent = 'تم الفتح ✓';
+                document.getElementById('tg-status').className = 'text-xs px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold';
+            }
+        }
+
+        function markChannelClicked(ch) {
+            if (ch === 'wa') {
+                waClicked = true;
+                localStorage.setItem('ff_wa_clicked', '1');
+            } else if (ch === 'tg') {
+                tgClicked = true;
+                localStorage.setItem('ff_tg_clicked', '1');
+            }
+            setTimeout(checkGateOnLoad, 300);
+        }
+
+        function verifySubscription() {
+            if (!waClicked || !tgClicked) {
+                showToast('يرجى الضغط على قناتي واتساب وتلجرام أولاً!');
+                return;
+            }
+            localStorage.setItem('ff_gate_unlocked', '1');
+            document.getElementById('gate-modal').classList.add('hidden');
+            showToast('مرحباً بك في FF PRO HUB!');
+        }
+
+        // ============================================================
+        // بطاقة اللاعب
+        // ============================================================
+        function toggleEditProfile() {
+            document.getElementById('edit-profile-form').classList.toggle('hidden');
+        }
+
+        function saveProfile() {
+            const profile = {
+                name: document.getElementById('input-name').value.trim() || 'PLAYER_FF',
+                id: document.getElementById('input-id').value.trim() || '000000000',
+                rank: document.getElementById('input-rank').value,
+                guild: document.getElementById('input-guild').value.trim() || 'NO GUILD'
+            };
+
+            localStorage.setItem('ff_player_profile', JSON.stringify(profile));
+            applyProfile(profile);
+            sendUserSnapshotToBot(profile);
+            document.getElementById('edit-profile-form').classList.add('hidden');
+            showToast('تم تحديث بطاقة اللاعب بنجاح!');
+        }
+
+        function applyProfile(profile) {
+            document.getElementById('display-name').textContent = profile.name;
+            document.getElementById('display-id').textContent = profile.id;
+            document.getElementById('display-rank').textContent = profile.rank;
+            document.getElementById('display-guild').textContent = profile.guild;
+
+            document.getElementById('input-name').value = profile.name;
+            document.getElementById('input-id').value = profile.id;
+            document.getElementById('input-rank').value = profile.rank;
+            document.getElementById('input-guild').value = profile.guild;
+        }
+
+        // ============================================================
+        // قاعدة بيانات الهواتف والبحث والحساسية
+        // ============================================================
+        const phonesCatalog = [
+            { model: 'Samsung Galaxy A55 / A54', brand: 'samsung', ram: 'high' },
+            { model: 'Samsung Galaxy A15 / A14', brand: 'samsung', ram: 'mid' },
+            { model: 'Samsung Galaxy A05 / A04', brand: 'samsung', ram: 'low' },
+            { model: 'Samsung Galaxy S24 / S23 Ultra', brand: 'samsung', ram: 'high' },
+            { model: 'Redmi Note 13 / 12 Pro', brand: 'xiaomi', ram: 'high' },
+            { model: 'Redmi 13C / 12C', brand: 'xiaomi', ram: 'mid' },
+            { model: 'Poco X6 / F5', brand: 'xiaomi', ram: 'high' },
+            { model: 'iPhone 15 / 14 Pro Max', brand: 'iphone', ram: 'high' },
+            { model: 'iPhone 13 / 12 / 11', brand: 'iphone', ram: 'mid' },
+            { model: 'Realme C55 / C67', brand: 'oppo', ram: 'mid' },
+            { model: 'Oppo Reno 11 / A78', brand: 'oppo', ram: 'high' },
+            { model: 'Vivo Y36 / Y27', brand: 'oppo', ram: 'mid' },
+            { model: 'Infinix Note 40 / 30', brand: 'infinix', ram: 'high' },
+            { model: 'Infinix Hot 40 / Smart 8', brand: 'infinix', ram: 'mid' },
+            { model: 'Tecno Spark 20 / Pop 8', brand: 'infinix', ram: 'low' },
+            { model: 'Honor X9b / X8b', brand: 'huawei', ram: 'high' }
+        ];
+
+        function searchPhones(query) {
+            const box = document.getElementById('phone-search-results');
+            const q = query.trim().toLowerCase();
+
+            if (!q) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+
+            const matches = phonesCatalog.filter(p => p.model.toLowerCase().includes(q));
+            box.classList.remove('hidden');
+
+            if (matches.length === 0) {
+                box.innerHTML = '<div class="p-3 text-xs text-gray-400">لا توجد نتائج مطابقة، يمكنك اختيار الشركة والرام يدوياً.</div>';
+                return;
+            }
+
+            box.innerHTML = matches.map(item => `
+                <button type="button" onclick="selectPhonePreset('${item.brand}', '${item.ram}', '${item.model}')"
+                        class="w-full text-right px-3.5 py-2.5 hover:bg-white/5 flex items-center justify-between text-xs sm:text-sm transition">
+                    <span class="font-bold text-white">${item.model}</span>
+                    <span class="text-ffGold font-semibold">تطبيق الإعدادات</span>
+                </button>
+            `).join('');
+        }
+
+        function selectPhonePreset(brand, ram, modelName) {
+            document.getElementById('phone-brand').value = brand;
+            document.getElementById('phone-ram').value = ram;
+            document.getElementById('phone-search').value = modelName;
+            document.getElementById('phone-search-results').classList.add('hidden');
+            calculateSensitivity();
+            showToast(`تم ضبط الحساسية لهاتف ${modelName}`);
+        }
+
+        const sensitivityPresets = {
+            samsung: { general: 192, reddot: 180, scope2: 185, scope4: 174, sniper: 95, freelook: 145, btn: '45%' },
+            xiaomi:  { general: 196, reddot: 185, scope2: 190, scope4: 178, sniper: 100, freelook: 150, btn: '44%' },
+            iphone:  { general: 178, reddot: 165, scope2: 170, scope4: 160, sniper: 85, freelook: 130, btn: '48%' },
+            oppo:    { general: 194, reddot: 182, scope2: 188, scope4: 175, sniper: 92, freelook: 140, btn: '45%' },
+            infinix: { general: 198, reddot: 188, scope2: 192, scope4: 180, sniper: 98, freelook: 155, btn: '43%' },
+            huawei:  { general: 190, reddot: 178, scope2: 184, scope4: 172, sniper: 94, freelook: 142, btn: '46%' }
+        };
+
+        function calculateSensitivity() {
+            const brand = document.getElementById('phone-brand').value;
+            const ram = document.getElementById('phone-ram').value;
+            const style = document.getElementById('play-style').value;
+
+            const base = { ...sensitivityPresets[brand] };
+            const ramOffset = ram === 'low' ? 4 : (ram === 'high' ? -5 : 0);
+            const styleOffset = style === 'onetap' ? 3 : (style === 'smg' ? -3 : 0);
+            const clamp = (val) => Math.min(200, Math.max(50, val));
+
+            const finalValues = {
+                general: clamp(base.general + ramOffset + styleOffset),
+                reddot: clamp(base.reddot + ramOffset + styleOffset),
+                scope2: clamp(base.scope2 + ramOffset),
+                scope4: clamp(base.scope4 + ramOffset),
+                sniper: clamp(base.sniper + styleOffset),
+                freelook: base.freelook
+            };
+
+            for (const [key, val] of Object.entries(finalValues)) {
+                document.getElementById(`range-${key}`).value = val;
+                document.getElementById(`val-${key}`).textContent = val;
+            }
+            document.getElementById('fire-button-size').textContent = base.btn;
+        }
+
+        function updateSingleSlider(key, value) {
+            document.getElementById(`val-${key}`).textContent = value;
+        }
+
+        function copySensitivity() {
+            const brandSelect = document.getElementById('phone-brand');
+            const brandText = brandSelect.options[brandSelect.selectedIndex].text;
+            const textToCopy = `إعدادات فري فاير (${brandText})
+• عام: ${document.getElementById('val-general').textContent}
+• نقطة حمراء: ${document.getElementById('val-reddot').textContent}
+• عدسة 2x: ${document.getElementById('val-scope2').textContent}
+• عدسة 4x: ${document.getElementById('val-scope4').textContent}
+• عدسة القناصة: ${document.getElementById('val-sniper').textContent}
+• نظرة حرة: ${document.getElementById('val-freelook').textContent}
+• حجم زر الضرب: ${document.getElementById('fire-button-size').textContent}`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).catch(() => fallbackCopy(textToCopy));
+            } else {
+                fallbackCopy(textToCopy);
+            }
+            showToast('تم نسخ إعدادات الحساسية إلى الحافظة!');
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        // ============================================================
+        // الأسلحة
+        // ============================================================
+        const weaponsData = [
+            {
+                name: 'MP40 - الكوبرا',
+                category: 'smg',
+                tier: 'S+ Tier',
+                badgeColor: 'bg-ffOrange text-white',
+                icon: 'fa-bolt',
+                damage: 58,
+                fireRate: 96,
+                range: 35,
+                tip: 'ملك المواجهات القريبة بفضل سرعة إطلاق النار الخارقة.'
+            },
+            {
+                name: 'M1887 - طلقتين',
+                category: 'shotgun',
+                tier: 'S+ Tier',
+                badgeColor: 'bg-red-600 text-white',
+                icon: 'fa-burst',
+                damage: 100,
+                fireRate: 45,
+                range: 28,
+                tip: 'السلاح الأول لاحتراف الـ One-Tap وإسقاط الخصم بضربة رأس واحدة.'
+            },
+            {
+                name: 'AK47 - التنين الأزرق',
+                category: 'ar',
+                tier: 'S Tier',
+                badgeColor: 'bg-ffGold text-black',
+                icon: 'fa-dragon',
+                damage: 78,
+                fireRate: 68,
+                range: 82,
+                tip: 'ضرر عالٍ جداً في المسافات المتوسطة والبعيدة مع تحكم جيد.'
+            },
+            {
+                name: 'UMP - بوياه',
+                category: 'smg',
+                tier: 'S Tier',
+                badgeColor: 'bg-ffGold text-black',
+                icon: 'fa-shield-halved',
+                damage: 62,
+                fireRate: 84,
+                range: 48,
+                tip: 'يتميز باختراق الدروع العالي وثباته الممتاز عند السحب للأعلى.'
+            },
+            {
+                name: 'SCAR - الميغالودون',
+                category: 'ar',
+                tier: 'A Tier',
+                badgeColor: 'bg-blue-600 text-white',
+                icon: 'fa-crosshairs',
+                damage: 66,
+                fireRate: 76,
+                range: 75,
+                tip: 'سلاح متوازن وسهل التحكم للمبتدئين والمحترفين.'
+            },
+            {
+                name: 'M1014 - الشوتغن الطويل',
+                category: 'shotgun',
+                tier: 'A Tier',
+                badgeColor: 'bg-blue-600 text-white',
+                icon: 'fa-fire-flame-curved',
+                damage: 94,
+                fireRate: 52,
+                range: 24,
+                tip: 'ممتاز للاشتباكات المتلاحقة داخل المنازل بفضل مخزن الذخيرة الكبير.'
+            }
+        ];
+
+        function renderWeapons(filter = 'all') {
+            const grid = document.getElementById('weapons-grid');
+            const filtered = filter === 'all' ? weaponsData : weaponsData.filter(w => w.category === filter);
+
+            grid.innerHTML = filtered.map(weapon => `
+                <div class="bg-ffDark/90 border border-white/10 hover:border-ffOrange/50 rounded-xl p-4 transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-lg bg-ffCard flex items-center justify-center text-ffOrange border border-ffOrange/20">
+                                    <i class="fa-solid ${weapon.icon}"></i>
+                                </div>
+                                <h3 class="font-bold text-white text-base">${weapon.name}</h3>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-black ${weapon.badgeColor}">
+                                ${weapon.tier}
+                            </span>
+                        </div>
+
+                        <div class="space-y-2.5 my-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-400">الضرر (Damage)</span>
+                                    <span class="text-white font-mono font-bold">${weapon.damage}%</span>
+                                </div>
+                                <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-red-500 to-ffOrange h-full rounded-full" style="width: ${weapon.damage}%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-400">سرعة الإطلاق (Rate of Fire)</span>
+                                    <span class="text-white font-mono font-bold">${weapon.fireRate}%</span>
+                                </div>
+                                <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-ffOrange to-ffGold h-full rounded-full" style="width: ${weapon.fireRate}%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-400">المدى (Range)</span>
+                                    <span class="text-white font-mono font-bold">${weapon.range}%</span>
+                                </div>
+                                <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-blue-500 h-full rounded-full" style="width: ${weapon.range}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-400 bg-white/5 p-2.5 rounded-lg border-r-2 border-ffGold">
+                        <i class="fa-solid fa-lightbulb text-ffGold ml-1"></i> ${weapon.tip}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function filterWeapons(category, btnElement) {
+            document.querySelectorAll('.weapon-tab').forEach(btn => {
+                btn.classList.remove('bg-ffOrange', 'text-white');
+                btn.classList.add('text-gray-400');
+            });
+            if (btnElement) {
+                btnElement.classList.add('bg-ffOrange', 'text-white');
+                btnElement.classList.remove('text-gray-400');
+            }
+            renderWeapons(category);
+        }
+
+        // ============================================================
+        // التقييم والقلب
+        // ============================================================
+        function toggleLike() {
+            if (localStorage.getItem('ff_liked') === '1') {
+                showToast('لقد أعجبت بالموقع مسبقاً');
+                return;
+            }
+            localStorage.setItem('ff_liked', '1');
+            paintLikeButton();
+            sendTelegramMessage(`❤️ <b>إعجاب جديد (قلب)</b> في موقع <b>FF PRO HUB</b>\nالمصدر: ${SITE_URL}`);
+            showToast('شكراً لإعجابك بالموقع!');
+        }
+
+        function paintLikeButton() {
+            const btn = document.getElementById('like-btn');
+            btn.classList.add('border-red-500/40', 'bg-red-500/10', 'text-red-400');
+            btn.innerHTML = '<i class="fa-solid fa-heart text-red-500 text-base"></i> تم الإعجاب';
+        }
+
+        function rateSite(stars) {
+            if (localStorage.getItem('ff_rated_stars')) {
+                showToast('لقد قمت بتقييم الموقع مسبقاً');
+                return;
+            }
+            localStorage.setItem('ff_rated_stars', String(stars));
+            paintStars(stars);
+            sendTelegramMessage(`⭐ <b>تقييم جديد</b> في موقع <b>FF PRO HUB</b>: <b>${stars} / 5 نجوم</b>\nالمصدر: ${SITE_URL}`);
+            showToast(`شكراً لتقييمك بـ ${stars} نجوم!`);
+        }
+
+        function paintStars(stars) {
+            const icons = document.querySelectorAll('#rating-stars i');
+            icons.forEach((icon, idx) => {
+                if (idx < stars) {
+                    icon.classList.remove('text-gray-600');
+                    icon.classList.add('text-ffGold');
+                }
+            });
+        }
+
+        // ============================================================
+        // إشعار Toast وتهيئة الصفحة
+        // ============================================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            checkGateOnLoad();
+
+            const savedProfile = localStorage.getItem('ff_player_profile');
+            if (savedProfile) {
+                try {
+                    applyProfile(JSON.parse(savedProfile));
+                } catch (_) {}
+            }
+
+            if (localStorage.getItem('ff_liked') === '1') paintLikeButton();
+            const savedStars = Number(localStorage.getItem('ff_rated_stars'));
+            if (savedStars >= 1 && savedStars <= 5) paintStars(savedStars);
+
+            calculateSensitivity();
+            renderWeapons('all');
+        });
+    </script>
+</body>
+  </html>
